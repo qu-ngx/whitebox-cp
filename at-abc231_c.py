@@ -1,5 +1,5 @@
 from math import *
-from bisect import *
+import bisect
 from heapq import *
 from collections import *
 from collections import Counter, defaultdict, deque
@@ -43,15 +43,13 @@ def solve_one():
     arr = NList(N)
     # print(arr)
     res = []
+    arr.sort()
 
     for _ in range(Q):
         count = 0
         x = NI()
-        for ele in arr:
-            if ele >= x:
-                count += 1
-
-        res.append(count)
+        j = bisect.bisect_left(arr, x)
+        res.append(N - 1 - j + 1)
 
     for ele in res:
         print(ele)
