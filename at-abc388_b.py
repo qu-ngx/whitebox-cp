@@ -39,15 +39,33 @@ def NLINE(strip=True) -> str:
 
 
 def solve_one():
-    mp = defaultdict(int) 
-    for _ in range(4):
-        mp[NS()] += 1
+    N, D = NI(), NI() # N snakes
+    arr = []
 
-    if len(mp) != 2:
-        print("No")
-        return
+    for _ in range(N):
+        T, L = NI(), NI()
+        arr.append([T * L, T])
+        
+    # Tn * (Ln + k)   , k <= D
+    # Tn * Ln + k * Tn
 
-    print("Yes")
+    # 3 x (3 + 1)  = 12
+    # 5 x (1 + 1) = 10
+    # 2 x (4 + 1) = 10
+    # 1 x (10 + 1) = 11
+
+    # 3 x (3 + 2) = 15
+    # 5 x (1 + 2) = 15
+    # 2 x (4 + 2) = 12
+    # 1 x (10 + 2) = 12
+    k = 1
+
+    while k <= D:
+        maxxed = 0
+        for TL, T in arr:
+            maxxed = max(maxxed, TL + T * k)
+        print(maxxed)
+        k += 1
 
 def solve():
     MULTI_CASE = False
